@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Expense Tracker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    background: #f9f9f9;
+    padding: 20px;
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+  }
+  input, button {
+    padding: 8px;
+    font-size: 16px;
+  }
+  input {
+    width: 60%;
+    margin-right: 10px;
+  }
+  button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  li {
+    background: #e7ffe7;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .delete-btn {
+    background: red;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>💸 Expense Tracker</h1>
+
+<input id="desc" type="text" placeholder="Description" />
+<input id="amount" type="number" placeholder="Amount" />
+<button onclick="addExpense()">Add</button>
+
+<ul id="expenses-list"></ul>
+
+<h2>Total: $<span id="total">0.00</span></h2>
+
+<script>
+  const expensesList = document.getElementById("expenses-list");
+  const totalSpan = document.getElementById("total");
+
+  let expenses = [];
+
+  function addExpense() {
+    const desc = document.getElementById("desc").value.trim();
+    const amount = parseFloat(document.getElementById("amount").value);
+
+    if (!desc || isNaN(amount) || amount <= 0) {
+      alert("Please enter a valid description and amount.");
+      return;
+    }
+
+    expenses.push({ desc, amount });
+    document.getElementById("desc").value = "";
+    document.getElementById("amount").value = "";
+
+    renderExpenses();
+  }
+
+  function deleteExpense(index) {
+    expenses.splice(index, 1);
+    renderExpenses();
+  }
+
+  function renderExpenses() {
+    expensesList.innerHTML = "";
+    let total = 0;
+
+    expenses.forEach((expense, i) => {
+      total += expense.amount;
+
+      const li = document.createElement("li");
+      li.textContent = `${expense.desc}: $${expense.amount.toFixed(2)}`;
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "×";
+      delBtn.className = "delete-btn";
+      delBtn.onclick = () => deleteExpense(i);
+
+      li.appendChild(delBtn);
+      expensesList.appendChild(li);
+    });
+
+    totalSpan.textContent = total.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
